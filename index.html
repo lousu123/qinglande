@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>清兰德兰州纯汤牛肉面·烧烤 · 全运营方案</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C62828;--red-light:#FFE8E8;
+  --gold:#F4A100;--gold-light:#FFF3D6;
+  --green:#2D6A4F;--green-light:#E8F5E9;
+  --dark:#2D2D2D;--gray:#666;--light:#F5F2ED;
+  --white:#FFF;
+}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  background:#FFFBF5;color:var(--dark);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,0.04);
+  padding:0 10px;height:44px;
+  display:flex;align-items:center;
+  overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  white-space:nowrap;font-size:11px;color:var(--gray);
+  text-decoration:none;padding:4px 8px;border-radius:5px;
+  flex-shrink:0;font-weight:500;
+}
+nav a:hover,nav a.active{color:var(--red);background:var(--red-light)}
+.hero{
+  padding:70px 18px 32px;text-align:center;
+  background:linear-gradient(160deg,#1A1A2E 0%,#2D5A27 40%,#C62828 100%);
+  color:#FFF;min-height:55vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'🍜🔥🥩🌿';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);font-size:140px;opacity:0.04;
+  letter-spacing:24px;pointer-events:none;
+}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(4px);padding:4px 14px;border-radius:20px;
+  font-size:10px;letter-spacing:2px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.08);
+}
+.hero h1{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:2px;}
+.hero h1 span{color:var(--gold)}
+.hero .sub{font-size:clamp(12px,2vw,15px);opacity:.85;margin:6px 0 16px;font-weight:300;}
+.hero .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;}
+.hero .tags span{background:rgba(255,255,255,0.1);padding:3px 9px;border-radius:14px;font-size:10px;border:1px solid rgba(255,255,255,0.08);}
+.hero .info-row{
+  margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+}
+.hero .info-item{
+  background:rgba(255,255,255,0.06);padding:6px 14px;border-radius:6px;
+  font-size:11px;border:1px solid rgba(255,255,255,0.06);
+}
+.hero .info-item strong{color:var(--gold)}
+.container{max-width:780px;margin:0 auto;padding:0 16px;}
+.scene{padding:32px 0;border-bottom:1px solid rgba(0,0,0,0.04)}
+.scene:last-child{border-bottom:none}
+.scene-title{font-size:clamp(17px,2.8vw,22px);font-weight:700;margin-bottom:8px;}
+.scene-title em{font-style:normal;color:var(--red)}
+.scene-title em.gold{color:var(--gold)}
+.s-divider{width:40px;height:3px;border-radius:2px;margin:5px 0 12px}
+.s-divider.red{background:var(--red)}
+.s-divider.gold{background:var(--gold)}
+.s-divider.green{background:var(--green)}
+.card{background:var(--white);border-radius:11px;padding:16px 14px;margin-bottom:9px;box-shadow:0 2px 14px rgba(0,0,0,0.05)}
+.card:last-child{margin-bottom:0}
+.card .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;margin-bottom:5px;letter-spacing:1px}
+.card .tag.red{background:var(--red-light);color:var(--red)}
+.card .tag.gold{background:var(--gold-light);color:#A67C00}
+.card .tag.green{background:var(--green-light);color:var(--green)}
+.card .tag.blue{background:#E3F2FD;color:#0F3460}
+.card .tag.purple{background:#F3E5F5;color:#7B1FA2}
+.card h3{font-size:14px;font-weight:700;margin-bottom:4px}
+.card p,.card li{font-size:13px;color:#555;line-height:1.7}
+.card ul{padding-left:15px;margin:4px 0}
+.card ul li{margin-bottom:3px}
+.card ul li::marker{color:var(--red)}
+.highlight{padding:10px 13px;border-radius:8px;border-left:3px solid var(--red);font-size:13px;color:#444;margin:8px 0}
+.highlight.gold{border-left-color:var(--gold);background:var(--gold-light)}
+.highlight.red{border-left-color:var(--red);background:var(--red-light)}
+.highlight.green{border-left-color:var(--green);background:var(--green-light)}
+.highlight.dark{border-left-color:#1A1A2E;background:#F0F0F5}
+.highlight strong{color:var(--dark)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto;margin:8px 0;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--white)}
+th{padding:8px 10px;text-align:left;font-weight:700;font-size:11px;letter-spacing:1px;background:var(--red);color:#FFF}
+th.gold{background:var(--gold);color:#111}
+th.green{background:var(--green);color:#FFF}
+th.dark{background:#1A1A2E}
+td{padding:7px 10px;border-bottom:1px solid #F0EDE8;color:#555}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAFA}
+.footer{text-align:center;padding:22px 18px;color:#AAA;font-size:11px;border-top:1px solid rgba(0,0,0,0.04)}
+.kpi-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.kpi-item{flex:1;min-width:70px;background:var(--white);border-radius:7px;padding:10px 7px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.kpi-item .num{font-size:20px;font-weight:900;color:var(--red)}
+.kpi-item .lbl{font-size:10px;color:var(--gray);margin-top:2px}
+.kpi-item.gold .num{color:var(--gold)}
+.kpi-item.green .num{color:var(--green)}
+.fence-preview{
+  background:linear-gradient(135deg,#1A1A2E 0%,#2D5A27 40%,#8B4513 100%);
+  border-radius:12px;padding:28px 18px;margin:10px 0;color:#FFF;text-align:center;
+  position:relative;overflow:hidden;
+}
+.fence-preview::before{
+  content:'🍜';position:absolute;top:-10px;right:-10px;font-size:80px;opacity:0.06;
+}
+.fence-preview h4{font-size:24px;margin-bottom:2px;letter-spacing:3px;}
+.fence-preview .sub-title{color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:10px;}
+.fence-preview .feats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;}
+.fence-preview .feats span{background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:14px;font-size:11px;}
+.fence-preview .line{border-top:1px dashed rgba(255,255,255,0.12);margin:10px 0;padding:6px 0;font-size:12px;opacity:.7;}
+.fence-preview .cta{background:var(--gold);color:#111;padding:8px 24px;border-radius:6px;font-size:13px;font-weight:700;display:inline-block;margin-top:6px;}
+.dm-card{
+  background:var(--white);border-radius:11px;padding:18px 14px;
+  border:2px dashed var(--gold);position:relative;
+}
+.dm-card::before{content:'📄 DM单设计';position:absolute;top:-10px;left:12px;background:var(--gold);color:#111;padding:2px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;}
+.script-box{
+  background:#1A1A2E;color:#FFF;border-radius:9px;padding:12px 14px;margin:8px 0;font-size:13px;line-height:1.8;position:relative;
+}
+.script-box .label{position:absolute;top:-8px;left:12px;background:var(--gold);color:#111;padding:2px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#strategy">品牌定位</a>
+  <a href="#fence">围挡设计</a>
+  <a href="#dm">DM单</a>
+  <a href="#open">开业活动</a>
+  <a href="#pos">智能收银</a>
+  <a href="#kds">KDS厨房</a>
+  <a href="#online">线上运营</a>
+  <a href="#private">私域社群</a>
+  <a href="#budget">预算</a>
+  <a href="#timeline">时间线</a>
+  <a href="#kpi">目标</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">🍜 清兰德 · 全运营方案</div>
+  <h1>清兰德<span>兰州纯汤牛肉面·烧烤</span></h1>
+  <div class="sub">新港·公园西门 · 150㎡大店 · 牛肉面+烧烤双品类</div>
+  <div class="tags">
+    <span>📍 新港公园西门</span>
+    <span>🍜 兰州纯汤牛肉面</span>
+    <span>🔥 烧烤</span>
+    <span>🏢 旁边公寓员工客群</span>
+    <span>🥟 菜品全·翻台快</span>
+  </div>
+  <div class="info-row">
+    <span class="info-item">🏪 <strong>150㎡</strong> 大店</span>
+    <span class="info-item">👨‍🍳 老板 <strong>青海人</strong> · 正宗兰州味</span>
+    <span class="info-item">🏢 旁边就是 <strong>公寓</strong> · 员工客群稳定</span>
+    <span class="info-item">🍜🔥 <strong>面+烤</strong> 双品类全天候</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 01 品牌定位 -->
+<div class="scene" id="strategy">
+  <h2 class="scene-title">01 · 品牌定位 · <em>白天牛肉面 · 晚上烧烤 · 全天都赚钱</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="highlight gold">
+    <strong>🎯 核心策略：</strong>清兰德最大的优势是<strong>"牛肉面+烧烤"双品类模型</strong>——早餐/午餐卖面（高频刚需，翻台快），晚餐/宵夜卖烧烤（高客单价，利润高）。150㎡大店，旁边公寓住着大量员工，一天四餐都能做。老板青海人，正宗兰州味，这是最好的信任背书。
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag red">🌅 白天 · 牛肉面模式</span>
+      <p>
+      <strong>目标客群：</strong>公寓员工、周边上班族、公园游客<br>
+      <strong>产品：</strong>兰州纯汤牛肉面（¥15-25）、小菜（¥5-8）、套餐（¥20-30）<br>
+      <strong>翻台：</strong>一碗面15分钟吃完，翻台率极高<br>
+      <strong>时段：</strong>早6:30-9:00 · 午11:00-14:00<br><br>
+      <strong>优势：</strong>面条出餐快、坪效高、自带"刚需"属性<br>
+      <strong>人均：</strong>¥20（薄利多销，靠量）
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag gold">🌙 晚上 · 烧烤模式</span>
+      <p>
+      <strong>目标客群：</strong>公寓员工下班聚餐、周边居民、夜宵党<br>
+      <strong>产品：</strong>羊肉串（¥3-5）、烤羊排、烤馕、炒面<br>
+      <strong>翻台：</strong>一桌40-60分钟，但客单价高<br>
+      <strong>时段：</strong>晚17:00-02:00<br><br>
+      <strong>优势：</strong>烧烤是兰州牛肉面馆的天然搭档<br>
+      <strong>人均：</strong>¥50-70（高利润，拉升整体营收）
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="tag green">📊 双品类营收预估（150㎡ · 约15桌）</span>
+    <p>
+    <strong>午餐（牛肉面）：</strong>日均80-120碗 × ¥20 = ¥1,600-2,400<br>
+    <strong>晚餐（烧烤+面）：</strong>日均20-30桌 × ¥60 = ¥1,200-1,800<br>
+    <strong>宵夜（烧烤）：</strong>日均10-15桌 × ¥50 = ¥500-750<br>
+    <strong>早餐（牛肉面）：</strong>日均30-50碗 × ¥15 = ¥450-750<br><br>
+    <strong>📈 日均营收预估：¥3,750-5,700</strong>（稳定期）<br>
+    <strong>💡 开业期目标：</strong>先做到日均¥2,500，再逐步爬坡
+    </p>
+  </div>
+</div>
+
+<!-- 02 围挡设计 -->
+<div class="scene" id="fence">
+  <h2 class="scene-title">02 · 围挡设计 · <em>既然马上开业，围挡要快准狠</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="highlight red">
+    <strong>⚠️ 用户反馈：座椅已摆好，马上开业！</strong>围挡时间有限，围挡的核心不是"好看"，而是<strong>"让人知道这里要开一家兰州牛肉面烧烤店"</strong>，同时扫码进群蓄水。
+  </div>
+
+  <div class="fence-preview">
+    <h4>🍜 清兰德·兰州纯汤牛肉面</h4>
+    <div class="sub-title">QINGLANDE · LANZHOU BEEF NOODLE</div>
+    <div class="feats">
+      <span>🔥 兰州纯汤·老板青海人</span>
+      <span>🍜 牛肉面¥15起</span>
+      <span>🥩 烧烤·羊肉串</span>
+    </div>
+    <div class="line">⏳ 即将开业 &nbsp;·&nbsp; 📍 新港公园西门旁</div>
+    <div class="cta">🎁 扫码进群 · 开业送牛肉面</div>
+  </div>
+
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card">
+      <span class="tag red">🪧 围挡视觉策略</span>
+      <p>
+      <strong>主色调：</strong>牛肉面汤色金黄+绿色（兰州清真风格）<br>
+      <strong>主视觉：</strong>一碗热气腾腾的牛肉面特写 + 烧烤烟火<br>
+      <strong>核心文案：</strong><br>
+      • "新港人自己的兰州牛肉面——老板青海人，正宗！"<br>
+      • "白天牛肉面 🍜 晚上烧烤 🔥"<br>
+      • "旁边公寓的朋友们，下楼就能吃！"<br>
+      • "开业送福利 · 扫码进群领牛肉面"<br><br>
+      <strong>必须放：</strong>开业时间、地址、群二维码（3个）
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag green">🎯 针对公寓员工的钩子</span>
+      <p>
+      <strong>公寓员工专属钩子（围挡上重点突出）：</strong><br><br>
+      <strong>钩子① "公寓邻居专享"</strong><br>
+      扫码进群 → 开业前7天免费领牛肉面1碗<br><br>
+      <strong>钩子② "员工套餐"</strong><br>
+      开业后凭工牌/公寓出入证 → 午餐减¥3<br><br>
+      <strong>钩子③ "下班撸串群"</strong><br>
+      扫码进烧烤群 → 每周三群友半价烤串<br><br>
+      <strong>💡 旁边是豪享来零食店，可以合作互推！</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 03 DM单设计 -->
+<div class="scene" id="dm">
+  <h2 class="scene-title">03 · DM单设计 · <em>精准投喂公寓+周边小区</em></h2>
+  <div class="s-divider green"></div>
+
+  <p style="font-size:13px;color:#666;margin-bottom:10px;">旁边公寓住的员工是精准客群——他们需要吃早餐、午餐、晚餐。DM单直接塞到公寓信箱+门缝，比发传单效率高10倍。</p>
+
+  <div class="dm-card">
+    <br>
+    <div style="text-align:center;margin-bottom:8px;">
+      <div style="font-size:20px;font-weight:800;letter-spacing:2px;">🍜 清兰德·兰州纯汤牛肉面</div>
+      <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;margin:2px 0;">—— 老板青海人 · 正宗兰州味 ——</div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <span class="tag red">🍜 牛肉面</span>
+        <p style="font-size:13px;color:#333;margin-top:4px;">
+        • 兰州纯汤牛肉面 ¥15<br>
+        • 牛肉面套餐（面+小菜+蛋）¥22<br>
+        • 特色炒面 ¥18<br>
+        • 牛肉板面 ¥16
+        </p>
+      </div>
+      <div>
+        <span class="tag gold">🔥 烧烤</span>
+        <p style="font-size:13px;color:#333;margin-top:4px;">
+        • 羊肉串 ¥3/串<br>
+        • 烤羊排 ¥58/份<br>
+        • 烤馕 ¥8<br>
+        • 特色烤串拼盘 ¥38
+        </p>
+      </div>
+    </div>
+    <div style="background:var(--gold-light);border-radius:6px;padding:8px 10px;margin:8px 0;text-align:center;">
+      <strong style="font-size:14px;">🎉 开业福利</strong><br>
+      <span style="font-size:12px;">持此DM单到店 → 免费送小菜1份 + 牛肉面立减¥3</span>
+    </div>
+    <div style="display:flex;gap:6px;justify-content:center;font-size:11px;color:#666;">
+      <span>📍 新港公园西门（港医路）</span>
+      <span>🕐 早6:30-凌晨2:00</span>
+    </div>
+    <div style="text-align:center;margin-top:6px;font-size:10px;color:#AAA;">
+      * 活动最终解释权归清兰德所有
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card">
+      <span class="tag blue">📋 DM单派发计划</span>
+      <p>
+      <strong>印制数量：</strong>2,000份（双面彩印）<br>
+      <strong>成本：</strong>约¥200-300<br><br>
+      <strong>派发渠道：</strong><br>
+      • 旁边公寓 → 每户门缝塞1张（重点！）<br>
+      • 新港公园入口 → 早晚高峰发<br>
+      • 豪享来零食店 → 合作放收银台<br>
+      • 周边小区信箱 → 投递500份<br>
+      • 港医路沿街商铺 → 挨家发
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag purple">🎯 DM单背面设计</span>
+      <p>
+      <strong>背面 = 群二维码 + 开业活动</strong><br><br>
+      • 左侧：群二维码（大图）<br>
+      • 中间："扫码进群 · 开业抽霸王餐"<br>
+      • 下方：小字开业活动说明<br>
+      • 设计师联系：找做DM的老店合作过的人<br><br>
+      <strong>💡 实用tip：</strong>DM单上的二维码用<strong>短链接+活码</strong>，一个码挂3个群，哪个群满了自动切换到下一个
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 04 开业活动 -->
+<div class="scene" id="open">
+  <h2 class="scene-title">04 · 开业活动 · <em>面要快 · 烧烤要热闹</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="highlight gold">
+    <strong>🎯 双品类开业策略：</strong>牛肉面主打"开业福利·低价尝鲜"快速拉客，烧烤主打"烟火气·热闹"制造氛围。白天和晚上两套活动并行，互不干扰。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:16%;">时间</th><th>白天活动（牛肉面）</th><th>晚上活动（烧烤）</th></tr>
+      <tr><td><strong>D-Day~D+3</strong></td><td>牛肉面买一送一（每天限量100碗）</td><td>烧烤全场88折，到店送羊肉串5串</td></tr>
+      <tr><td><strong>D+4~D+7</strong></td><td>牛肉面套餐特价¥12.9（原价¥22）</td><td>精酿啤酒买二送一，烤串满¥100减¥20</td></tr>
+      <tr><td><strong>D+8~D+14</strong></td><td>充值锁客：充100送15，充200送40</td><td>储值会员烧烤专区88折</td></tr>
+      <tr><td><strong>持续</strong></td><td>早餐粥+牛肉面套餐¥9.9（7:00-9:00）</td><td>每周三烧烤半价日（仅限群友）</td></tr>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:10px;">
+    <div class="card">
+      <span class="tag red">🍜 针对公寓员工 · 必做</span>
+      <p>
+      <strong>"邻居优惠"活动：</strong><br><br>
+      • 开业前3天，凭公寓出入证/工牌 → 牛肉面立减¥5<br>
+      • 每天早7:00-9:00，早餐套餐¥9.9（面+蛋+小菜）<br>
+      • 晚餐时段，公寓员工组团（4人以上）送烤羊排1份<br><br>
+      <strong>目的：</strong>让公寓员工把清兰德当"食堂"<br>
+      <strong>成本：</strong>较低，但能锁定长期复购
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag gold">🔥 烧烤 · 必做</span>
+      <p>
+      <strong>开业期烧烤氛围拉满：</strong><br><br>
+      • 门口摆烧烤炉 → 炭火现烤，香味飘到公园里<br>
+      • 开业前3天，晚17:00-19:00免费试吃羊肉串<br>
+      • 发朋友圈定位清兰德 → 送烤馕1份<br>
+      • 晚上放音乐+灯光，制造"夜市氛围"<br><br>
+      <strong>目的：</strong>用烧烤的烟火气吸引公园散步的人进来<br>
+      <strong>💡 新港公园晚上散步的人多，烧烤的香味就是最好的广告</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 05 智能收银 -->
+<div class="scene" id="pos">
+  <h2 class="scene-title">05 · 美团智能版收银系统 · <em>双品类管理 · 一个系统搞定</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="highlight green">
+    <strong>💡 为什么推荐：</strong>清兰德有牛肉面和烧烤两个品类，白天和晚上的菜单、价格、活动都不一样。美团智能版收银可以<strong>分时段设置菜单</strong>——早上自动切早餐菜单，中午切面食菜单，晚上切烧烤菜单，一个系统搞定全天运营。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>功能模块</th><th>解决什么问题</th><th>对清兰德的价值</th></tr>
+      <tr><td><strong>分时段菜单</strong></td><td>早中晚产品不同，手动切换麻烦</td><td>系统按时间自动切换，服务员省心</td></tr>
+      <tr><td><strong>扫码点餐</strong></td><td>高峰期排队点单慢</td><td>顾客扫码自助下单，翻台更快</td></tr>
+      <tr><td><strong>团购核销</strong></td><td>美团/点评团券核销</td><td>开业团购量大，一键核销不排队</td></tr>
+      <tr><td><strong>会员储值</strong></td><td>开业储值锁客</td><td>牛肉面高频消费，储值是锁定复购利器</td></tr>
+      <tr><td><strong>KDS厨显</strong></td><td>面档+烧烤档出餐协同</td><td>面档和烧烤档各看各的屏，不打架</td></tr>
+      <tr><td><strong>经营报表</strong></td><td>分析哪个品类赚钱</td><td>牛肉面毛利vs烧烤毛利，数据决策</td></tr>
+      <tr><td><strong>外卖接单</strong></td><td>美团外卖聚合接单</td><td>牛肉面天然适合外卖，公寓员工直接点</td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:10px;">
+    <span class="tag red">💰 150㎡店面配置建议</span>
+    <p>
+    <strong>推荐配置：</strong><br>
+    • 智能版收银机 × 1台（前台收银+团购核销+会员管理）<br>
+    • 扫码点餐桌贴 × 15张（每桌一张，微信扫码自助下单）<br>
+    • KDS厨房显示屏 × 2台（面档1台+烧烤档1台，各看各的单）<br>
+    • 后厨打印机 × 2台（面档出票+烧烤档出票分开）<br>
+    • 扫码枪 × 1台（团购核销）<br><br>
+    <strong>报价参考：约¥2,200-3,200</strong>（按配置详询销售）<br>
+    150㎡大店，双品类运营，这套配置一步到位
+    </p>
+  </div>
+</div>
+
+<!-- 06 KDS厨房 -->
+<div class="scene" id="kds">
+  <h2 class="scene-title">06 · KDS厨房显示 · <em>面档+烧烤档各司其职</em></h2>
+  <div class="s-divider green"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag red">🔥 清德兰后厨痛点</span>
+      <p>
+      • 两个档口（面档+烧烤档）容易互相干扰<br>
+      • 高峰期面档和烧烤单子混一起，容易漏单<br>
+      • 面出餐快（3分钟），烧烤慢（10-15分钟），节奏不同<br>
+      • 服务员传菜容易搞混面单和烤串单<br>
+      • 新员工培训成本高，容易出错
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag green">✅ KDS解决方案</span>
+      <p>
+      • <strong>面档1台屏</strong>→ 只显示面食类订单<br>
+      • <strong>烧烤档1台屏</strong> → 只显示烧烤类订单<br>
+      • 系统自动按品类分单，两不耽误<br>
+      • 面条超时3分钟变黄——提醒"快一点"<br>
+      • 烧烤超时15分钟变红——提醒"该出了"<br>
+      • 传菜窗口放1台小屏 → 哪桌齐了自动提示<br><br>
+      <strong>双品类大店，KDS是标配！</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight dark">
+    <strong>🏪 清兰德KDS布局建议：</strong><br>
+    • 面档厨显 → 挂在煮面师傅正前方，抬头就看<br>
+    • 烧烤档厨显 → 挂在烤炉旁，烤串师傅边烤边看<br>
+    • 传菜口小屏 → 菜齐了服务员端走，不用喊"好了没"<br>
+    • 收银台老板屏 → 实时看两个档口的出餐进度
+  </div>
+</div>
+
+<!-- 07 线上运营 -->
+<div class="scene" id="online">
+  <h2 class="scene-title">07 · 线上运营 · <em>大众点评+抖音双线出击</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag blue">📱 美团·大众点评</span>
+      <p>
+      <strong>开业前（围挡期）：</strong><br>
+      • 立即在美团/点评创建门店<br>
+      • 上传门店照片（如果还没开业，先拍门头+店内环境）<br>
+      • 设置开业团购套餐：<br>
+      &nbsp;&nbsp;— 🔥 单人牛肉面套餐 ¥12.9（原价¥22）<br>
+      &nbsp;&nbsp;— 🔥 双人烧烤尝鲜 ¥58（原价¥88）<br>
+      &nbsp;&nbsp;— 🔥 3-4人全家福 ¥128（牛肉面+烧烤组合）<br><br>
+      <strong>开业期：</strong><br>
+      • 推广通每天¥50，定向新港3公里<br>
+      • 鼓励顾客写评价（收藏打卡送凉菜）<br>
+      • ⚠️ 禁好评返现，只能说"收藏打卡到店送"<br><br>
+      <strong>目标：</strong>首月评分4.3⭐以上
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag purple">🎬 抖音同城</span>
+      <p>
+      <strong>内容方向（手机拍·剪映剪）：</strong><br><br>
+      <strong>① 牛肉面诱惑</strong><br>
+      拍汤锅沸腾、拉面过程、牛肉片铺满——"这就是兰州牛肉面"<br><br>
+      <strong>② 烧烤烟火</strong><br>
+      拍羊肉串在炭火上滋滋冒油——"新港人的深夜食堂"<br><br>
+      <strong>③ 老板出镜</strong><br>
+      "我是青海人，在新港开了家兰州牛肉面馆"<br><br>
+      <strong>投放：</strong>抖加同城¥50/条，定向新港3公里<br>
+      <strong>频率：</strong>围挡期每周3条，开业期每天1条<br>
+      <strong>预算：</strong>90天≈¥1,200
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight gold">
+    <strong>🎯 重点推"公寓员工"场景：</strong>在抖音发"宿舍楼下新开的牛肉面馆，下楼就能吃"——公寓员工刷到就是精准客户！定位新港公园西门，投抖加定向公寓范围！
+  </div>
+</div>
+
+<!-- 08 私域社群 -->
+<div class="scene" id="private">
+  <h2 class="scene-title">08 · 私域社群 · <em>围挡期就开始养</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag red">📊 社群策略</span>
+      <p>
+      <strong>围挡期（D-14~D-1）：蓄水群</strong><br>
+      • 每天发店内实拍：桌椅摆好了、厨房搞干净了<br>
+      • "青海老板的牛肉面故事"——建立品牌信任<br>
+      • 开业倒计时+福利预告<br><br>
+      <strong>开业期（D-Day~D+14）：活跃群</strong><br>
+      • 每日特价预告（仅群友享）<br>
+      • 到店发图领红包¥1-2<br>
+      • 火爆场面直播<br><br>
+      <strong>常态化：福利群</strong><br>
+      • 每周三烧烤半价日（仅群友）<br>
+      • 每月霸王餐抽奖<br>
+      • 新品试吃邀请
+      </p>
+    </div>
+    <div class="card">
+      <span class="tag green">🎯 拉人策略</span>
+      <p>
+      <strong>围挡扫码（30%）：</strong><br>
+      围挡上贴3个群的二维码<br><br>
+      <strong>DM单扫码（30%）：</strong><br>
+      DM单背面印大号群二维码<br><br>
+      <strong>开业到店拉群（40%）：</strong><br>
+      到店顾客→扫码进群→送小菜/饮品<br><br>
+      <strong>目标：</strong><br>
+      开业前：2个群各200人<br>
+      开业后1个月：3个群各500人<br><br>
+      <strong>⏰ 建两个群：</strong><br>
+      "清兰德·牛肉面群"（白天）<br>
+      "清兰德·烧烤群"（晚上）<br>
+      分群运营，推送不扰民
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight dark">
+    <strong>💡 公寓员工专属运营：</strong>公寓员工群单独建一个"邻居群"——每天早7:00在群里发"今日早餐菜单"，晚17:00发"今晚烧烤推荐"。群友到店报"邻居"享隐藏折扣。让公寓员工把清兰德当"自家食堂"！
+  </div>
+</div>
+
+<!-- 09 预算 -->
+<div class="scene" id="budget">
+  <h2 class="scene-title">09 · 预算 · <em>新店开业 · 花小钱办大事</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:25%;">项目</th><th style="width:13%;">预算</th><th>说明</th></tr>
+      <tr><td>🪧 围挡制作+安装</td><td><strong>¥600</strong></td><td>喷绘布，简洁大方</td></tr>
+      <tr><td>📄 DM单设计+印刷（2,000份）</td><td><strong>¥300</strong></td><td>双面彩印，派发到公寓+小区</td></tr>
+      <tr><td>🎁 开业霸王餐+试吃</td><td><strong>¥400</strong></td><td>10份免费牛肉面套餐+试吃羊肉串</td></tr>
+      <tr><td>🔥 开业3天让利</td><td><strong>¥600</strong></td><td>买一送一+88折，实际让利部分</td></tr>
+      <tr><td>📱 推广通（14天）</td><td><strong>¥700</strong></td><td>每天¥50，定向新港</td></tr>
+      <tr><td>🎬 抖音抖加（90天）</td><td><strong>¥1,200</strong></td><td>每周投¥50-100，同城定向</td></tr>
+      <tr><td>📦 社群红包+物料</td><td><strong>¥200</strong></td><td>群内互动红包</td></tr>
+      <tr><th class="dark" style="width:25%;">💰 开业总预算</th><th><strong>¥4,000</strong></th><th>控制成本，精准投放</th></tr>
+    </table>
+  </div>
+
+  <div class="highlight green">
+    <strong>💡 省钱tips：</strong><br>
+    • 围挡制作找老店合作过的广告公司，熟人价<br>
+    • DM单自己设计排版（用Canva/稿定设计免费模板），只花印刷费<br>
+    • 抖音自己手机拍，0制作成本<br>
+    • 社群自己运营（老板/老板娘自己管群），0人工费<br>
+    • 推广通+抖加前期小额测试，效果好再追加
+  </div>
+</div>
+
+<!-- 10 时间线 -->
+<div class="scene" id="timeline">
+  <h2 class="scene-title">10 · 开业时间线 · <em>马上开业 · 倒排工期</em></h2>
+  <div class="s-divider red"></div>
+
+  <div class="highlight red">
+    <strong>⏰ 用户说：座椅都摆好了，马上开业！</strong>时间紧迫，以下时间线按<strong>"最快节奏"</strong>安排，能抢一天是一天。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th style="width:14%;">时间</th><th style="width:16%;">阶段</th><th>关键动作</th></tr>
+      <tr><td><strong>今天~D-14</strong></td><td>⚡ 极速筹备</td><td>装围挡（加急做）、创建门店（美团/点评）、设计DM单去印、建群（码贴围挡上）、安装收银系统+KDS</td></tr>
+      <tr><td><strong>D-14~D-7</strong></td><td>📱 蓄水期</td><td>围挡到位、DM单派发公寓+小区、社群每日发进度、抖音开始发预热视频、老店龙凤打边炉群互推</td></tr>
+      <tr><td><strong>D-7~D-1</strong></td><td>🔥 冲刺期</td><td>开业倒计时、推广通开启、团购套餐上架、收银+KDS调试完毕、员工培训（分时段菜单操作）</td></tr>
+      <tr><td><strong>D-Day~D+3</strong></td><td>🎉 开业狂欢</td><td>牛肉面买一送一、烧烤88折、朋友圈裂变活动、抖音直播、社群实时分享、门口烧烤炉排烟</td></tr>
+      <tr><td><strong>D+4~D+14</strong></td><td>📈 稳定期</td><td>特价套餐持续、储值活动开启、收集评价保评分、双品类数据复盘（面vs烤哪个赚钱）</td></tr>
+      <tr><td><strong>D+15~D+30</strong></td><td>💪 常态化</td><td>每周三烧烤半价群友日、早餐套餐固定、常态化推广通+抖加</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight gold">
+    <strong>⏰ 明天就要做的事：</strong><br>
+    ① 围挡设计稿 → 发给广告公司加急制作（最快1天出图）<br>
+    ② 建微信群（先建2个：牛肉面群+烧烤群）→ 把码发给广告公司印在围挡上<br>
+    ③ DM单设计 → 用Canva模板快速出图 → 发印刷厂<br>
+    ④ 联系销售 → 上门安装收银系统+KDS（要提前预约）<br>
+    ⑤ 美团/点评 → 创建门店信息 + 上传照片
+  </div>
+</div>
+
+<!-- 11 KPI -->
+<div class="scene" id="kpi" style="border-bottom:none;">
+  <h2 class="scene-title">11 · 目标与KPI · <em>双品类 · 双目标</em></h2>
+  <div class="s-divider gold"></div>
+
+  <div class="highlight dark">
+    <strong>🎯 核心目标：</strong>开业第一个月<strong>日均营收¥2,500</strong>，第二月¥3,500，第三月稳定在¥4,000+。牛肉面保底走量，烧烤拉升利润，双品类互相补充。
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi-item"><div class="num">2,000+</div><div class="lbl">首月牛肉面销量</div></div>
+    <div class="kpi-item gold"><div class="num">¥2,500</div><div class="lbl">首月日均营收</div></div>
+    <div class="kpi-item green"><div class="num">4.3⭐</div><div class="lbl">首月评分目标</div></div>
+    <div class="kpi-item gold"><div class="num">3个群</div><div class="lbl">各500人</div></div>
+    <div class="kpi-item"><div class="num">¥4,000</div><div class="lbl">开业总预算</div></div>
+  </div>
+
+  <div class="table-wrap" style="margin-top:10px;">
+    <table>
+      <tr><th style="width:16%;">周期</th><th style="width:22%;">日均营收</th><th style="width:22%;">社群目标</th><th>评分目标</th></tr>
+      <tr><td><strong>开业期（D-Day~D+14）</strong></td><td>¥1,500-2,000</td><td>2个群各300人</td><td>4.0⭐</td></tr>
+      <tr><td><strong>稳定期（D+15~D+30）</strong></td><td>¥2,500-3,000</td><td>3个群各500人</td><td>4.3⭐</td></tr>
+      <tr><td><strong>常态化（D+31~D+90）</strong></td><td>¥3,500-4,000</td><td>5个群各500人</td><td>4.5⭐</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight green" style="margin-top:10px;">
+    <strong>🔥 一句话总结：</strong>清兰德·兰州纯汤牛肉面·烧烤 —— <strong>白天牛肉面走量保人气，晚上烧烤走利润赚口碑。</strong>旁边公寓员工是基本盘，新港公园人流是增量。老板青海人的正宗兰州味，就是最好的招牌！围挡蓄水→DM精准投喂→开业双线引爆→社群锁客，三个月让新港都知道"吃牛肉面烧烤，去清兰德" 👊
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  🍜 清兰德兰州纯汤牛肉面·烧烤 · 全运营方案 · 2026年6月<br>
+  新港·公园西门 · 150㎡ · 牛肉面+烧烤双品类
+</div>
+
+<script>
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      document.querySelectorAll('nav a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, {rootMargin:'-55px 0px -50% 0px'});
+document.querySelectorAll('.scene').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
